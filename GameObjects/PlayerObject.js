@@ -26,7 +26,7 @@ var PlayerObject = function(idleWalkSpriteSheet, shootingSpriteSheet, shootingAn
     // Propriedades da Animação de Tiro
     shootingSprite: shootingSpriteSheet,
     isShooting: false,
-    shootingFrameCount: 6, // 2 colunas, 3 linhas
+    shootingFrameCount: 4, // 2 colunas, 2 linhas
     shootingNumColumns: 2,
     shootingAnimationSpeed: 50, // ms por frame
     shootingStateTimer: 0,
@@ -34,8 +34,8 @@ var PlayerObject = function(idleWalkSpriteSheet, shootingSpriteSheet, shootingAn
 
     // Propriedades da Animação de Tiro e Corrida
     shootingAndMovingSprite: shootingAndMovingSpriteSheet,
-    shootingAndMovingFrameCount: 10,
-    shootingAndMovingNumColumns: 3,
+    shootingAndMovingFrameCount: 4, // 2 colunas, 2 linhas
+    shootingAndMovingNumColumns: 2,
     shootingAndMovingAnimationSpeed: 60,
 
     take_damage: function(damage){

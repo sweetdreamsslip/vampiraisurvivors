@@ -104,7 +104,7 @@ var texture_configurations = {
         projectileSprite: "images/lapis2.png",
         enemySprite: "images/ptbrremaster.png",
         playerShootingSprite: "images/estudanteatirando.png",
-        playerShootingAndMovingSprite: "images/atirandoecorrendo.png",
+        playerShootingAndMovingSprite: "images/estudanteatirando.png",
         xpSprite: "images/xp.png",
         heartSprite: "images/heart.png",
         backgroundSprite: "images/bg.png",
