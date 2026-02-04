@@ -1,510 +1,255 @@
 // ========================================
-// SISTEMA COMPLETO DE PERGUNTAS
+// SISTEMA COMPLETO DE PERGUNTAS - MULHERES NA CIÊNCIA
 // ========================================
 // 
 // Este arquivo contém:
-// - 89 perguntas integradas do arquivo perguntas_jogo_novas.json
-// - Sistema de embaralhamento de respostas (anti-decorar)
-// - Categorização por dificuldade: easy, normal, hard
-// - 4 categorias: Matemática, Ciência, Tecnologia, Piraí
-//
-// MUDANÇAS PRINCIPAIS:
-// 1. Integração de 80 perguntas do JSON original
-// 2. Sistema de embaralhamento Fisher-Yates implementado
-// 3. Função shuffleOptions() para randomizar posições das respostas
-// 4. Compatibilidade com sistema existente mantida
+// - Perguntas focadas em Meninas e Mulheres na Ciência, Tecnologia, Engenharia e Matemática.
+// - Categorias: Matemática, Ciência, Tecnologia, Brasileiras (substituindo Piraí)
+// - Sistema de embaralhamento de respostas (anti-decorar) mantido.
 //
 // ========================================
 
 var QuestionPoolObject = {
     questions: {
         normal: [
-            // MATEMÁTICA - FÁCIL (competência 1)
+            // ========================================
+            // CIÊNCIA (World)
+            // ========================================
             {
-                question: "Quanto é 6 + 8?",
-                options: ["14", "15", "12", "16"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Qual é o dobro de 12?",
-                options: ["24", "22", "14", "26"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Quantos segundos há em 1 minuto?",
-                options: ["60", "100", "30", "90"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Quanto é 25 – 9?",
-                options: ["16", "14", "12", "18"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Qual é o sucessor do número 49?",
-                options: ["50", "51", "48", "52"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Se tenho 7 laranjas e como 2, quantas restam?",
-                options: ["5", "4", "6", "3"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Quanto é a metade de 60?",
-                options: ["30", "20", "25", "15"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Quanto é 3 × 6?",
-                options: ["18", "12", "16", "20"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Quantos lados tem um pentágono?",
-                options: ["5", "6", "4", "7"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Quanto é 14 + 11?",
-                options: ["25", "24", "23", "26"],
-                correct: 0,
-                category: "Matemática"
-            },
-            
-            // CIÊNCIA - FÁCIL (competência 1)
-            {
-                question: "Qual planeta é conhecido como \"Planeta Vermelho\"?",
-                options: ["Marte", "Vênus", "Júpiter", "Saturno"],
+                question: "Quem foi a primeira pessoa a ganhar dois Prêmios Nobel em áreas diferentes?",
+                options: ["Marie Curie", "Albert Einstein", "Ada Lovelace", "Isaac Newton"],
                 correct: 0,
                 category: "Ciência"
             },
             {
-                question: "O que usamos para ouvir sons?",
-                options: ["Ouvidos", "Olhos", "Nariz", "Boca"],
+                question: "Qual cientista foi fundamental para a descoberta da estrutura do DNA, mas não recebeu o Nobel?",
+                options: ["Rosalind Franklin", "Marie Curie", "Barbara McClintock", "Dorothy Hodgkin"],
                 correct: 0,
                 category: "Ciência"
             },
             {
-                question: "Qual é o astro que ilumina a noite?",
-                options: ["Lua", "Estrela do mar", "Vênus", "Estrelas"],
+                question: "Quem é a primatologista famosa por seus estudos pioneiros com chimpanzés na Tanzânia?",
+                options: ["Jane Goodall", "Dian Fossey", "Biruté Galdikas", "Rachel Carson"],
                 correct: 0,
                 category: "Ciência"
             },
             {
-                question: "Qual animal bota ovos e vive na água?",
-                options: ["Peixe", "Cavalo", "Gato", "Cachorro"],
+                question: "Qual física descobriu a fissão nuclear, mas foi injustamente excluída do Prêmio Nobel?",
+                options: ["Lise Meitner", "Marie Curie", "Chien-Shiung Wu", "Emmy Noether"],
                 correct: 0,
                 category: "Ciência"
             },
             {
-                question: "A água congela a quantos graus Celsius?",
-                options: ["0°C", "10°C", "–10°C", "5°C"],
+                question: "Quem foi a única mulher a ganhar o Nobel de Química e Física?",
+                options: ["Marie Curie", "Irène Joliot-Curie", "Gerti Cori", "Maria Goeppert Mayer"],
                 correct: 0,
                 category: "Ciência"
             },
             {
-                question: "Qual é o maior planeta do Sistema Solar?",
-                options: ["Júpiter", "Marte", "Terra", "Netuno"],
+                question: "Qual bióloga marinha escreveu 'Primavera Silenciosa', alertando sobre os perigos dos pesticidas?",
+                options: ["Rachel Carson", "Sylvia Earle", "Jane Goodall", "Wangari Maathai"],
                 correct: 0,
                 category: "Ciência"
             },
             {
-                question: "Qual parte da planta é responsável por absorver água?",
-                options: ["Raiz", "Folha", "Tronco", "Flor"],
+                question: "Quem descobriu os elementos Polônio e Rádio?",
+                options: ["Marie Curie", "Lise Meitner", "Ida Noddack", "Marguerite Perey"],
                 correct: 0,
                 category: "Ciência"
             },
             {
-                question: "Qual animal produz lã?",
-                options: ["Ovelha", "Cavalo", "Boi", "Porco"],
+                question: "Qual cientista ganhou o Nobel de Medicina em 2015 por descobrir uma terapia contra a malária?",
+                options: ["Tu Youyou", "Elizabeth Blackburn", "May-Britt Moser", "Françoise Barré-Sinoussi"],
                 correct: 0,
                 category: "Ciência"
             },
+
+            // ========================================
+            // MATEMÁTICA
+            // ========================================
             {
-                question: "Qual planeta está mais próximo do Sol?",
-                options: ["Mercúrio", "Vênus", "Marte", "Terra"],
+                question: "Quem é considerada a primeira programadora da história?",
+                options: ["Ada Lovelace", "Grace Hopper", "Hedy Lamarr", "Katherine Johnson"],
                 correct: 0,
-                category: "Ciência"
+                category: "Matemática"
             },
             {
-                question: "Onde vivem os ursos polares?",
-                options: ["Polo Norte", "Polo Sul", "África", "Austrália"],
+                question: "Qual matemática da NASA calculou as trajetórias para o voo da Apollo 11 à Lua?",
+                options: ["Katherine Johnson", "Dorothy Vaughan", "Mary Jackson", "Margaret Hamilton"],
                 correct: 0,
-                category: "Ciência"
+                category: "Matemática"
             },
             {
-                question: "O que é um teclado?",
-                options: ["Um dispositivo de digitação", "Um programa de computador", "Um tipo de vírus", "Um cabo de energia"],
+                question: "Quem foi a primeira mulher a ganhar a Medalha Fields, o 'Nobel da Matemática'?",
+                options: ["Maryam Mirzakhani", "Karen Uhlenbeck", "Sophie Germain", "Emmy Noether"],
+                correct: 0,
+                category: "Matemática"
+            },
+            {
+                question: "Qual matemática grega antiga foi chefe da escola neoplatônica em Alexandria?",
+                options: ["Hipátia", "Teano", "Aglaonice", "Aspásia"],
+                correct: 0,
+                category: "Matemática"
+            },
+            {
+                question: "Quem desenvolveu teoremas fundamentais da álgebra abstrata e física teórica?",
+                options: ["Emmy Noether", "Sophie Germain", "Ada Lovelace", "Sofia Kovalevskaya"],
+                correct: 0,
+                category: "Matemática"
+            },
+             {
+                question: "Qual enfermeira e estatística criou o 'Diagrama da Rosa' para salvar vidas na guerra?",
+                options: ["Florence Nightingale", "Clara Barton", "Ana Néri", "Dorothy Dix"],
+                correct: 0,
+                category: "Matemática"
+            },
+            {
+                question: "Quem foi a matemática cujos modelos ajudaram no desenvolvimento do GPS?",
+                options: ["Gladys West", "Katherine Johnson", "Hedy Lamarr", "Grace Hopper"],
+                correct: 0,
+                category: "Matemática"
+            },
+
+            // ========================================
+            // TECNOLOGIA
+            // ========================================
+            {
+                question: "Qual cientista da computação criou o primeiro compilador e popularizou o termo 'bug'?",
+                options: ["Grace Hopper", "Ada Lovelace", "Margaret Hamilton", "Radia Perlman"],
                 correct: 0,
                 category: "Tecnologia"
             },
             {
-                question: "Qual é a função da tecla \"Enter\"?",
-                options: ["Confirmar comandos", "Apagar texto", "Desligar o PC", "Aumentar volume"],
+                question: "Qual atriz de Hollywood inventou a tecnologia base para o Wi-Fi e Bluetooth?",
+                options: ["Hedy Lamarr", "Marilyn Monroe", "Audrey Hepburn", "Elizabeth Taylor"],
                 correct: 0,
                 category: "Tecnologia"
             },
             {
-                question: "O que significa \".jpg\" em um arquivo?",
-                options: ["Formato de imagem", "Vídeo", "Música", "Texto"],
+                question: "Quem liderou a equipe que desenvolveu o software de voo para a missão Apollo?",
+                options: ["Margaret Hamilton", "Katherine Johnson", "Grace Hopper", "Annie Easley"],
                 correct: 0,
                 category: "Tecnologia"
             },
             {
-                question: "Qual é a função da lixeira no computador?",
-                options: ["Guardar arquivos apagados", "Salvar senhas", "Acelerar internet", "Proteger contra vírus"],
+                question: "Quem é conhecida como a 'Mãe da Internet' por criar o protocolo STP?",
+                options: ["Radia Perlman", "Carol Shaw", "Roberta Williams", "Adele Goldberg"],
+                correct: 0,
+                category: "Tecnologia"
+            },
+             {
+                question: "Quem foi a primeira mulher a projetar jogos de videogame comercialmente (River Raid)?",
+                options: ["Carol Shaw", "Roberta Williams", "Jade Raymond", "Amy Hennig"],
                 correct: 0,
                 category: "Tecnologia"
             },
             {
-                question: "O que é um aplicativo?",
-                options: ["Um programa que executa tarefas", "Um cabo de rede", "Uma música", "Um antivírus"],
+                question: "Quem liderou a equipe que criou a primeira imagem de um buraco negro em 2019?",
+                options: ["Katie Bouman", "Andrea Ghez", "Jocelyn Bell Burnell", "Vera Rubin"],
                 correct: 0,
                 category: "Tecnologia"
             },
-            {
-                question: "Qual dispositivo usamos para armazenar arquivos e é removível?",
-                options: ["Pen drive", "Monitor", "Teclado", "Roteador"],
+             {
+                question: "Quem foi a primeira mulher a obter um doutorado em Ciência da Computação nos EUA?",
+                options: ["Sister Mary Kenneth Keller", "Grace Hopper", "Jean Sammet", "Barbara Liskov"],
                 correct: 0,
                 category: "Tecnologia"
             },
-            
-            // PIRAI - FÁCIL (competência 1)
+
+            // ========================================
+            // BRASILEIRAS (Antiga Categoria Piraí)
+            // ========================================
             {
-                question: "Piraí está em qual região do estado do Rio de Janeiro?",
-                options: ["Sul Fluminense", "Região dos Lagos", "Norte Fluminense", "Metropolitana"],
+                question: "Qual bióloga e feminista brasileira foi fundamental para o sufrágio feminino no Brasil?",
+                options: ["Bertha Lutz", "Maria Quitéria", "Anita Garibaldi", "Tarsila do Amaral"],
                 correct: 0,
-                category: "Piraí"
+                category: "Brasileiras"
             },
             {
-                question: "Qual fruta é tradicionalmente associada à economia de Piraí?",
-                options: ["Banana", "Maçã", "Laranja", "Uva"],
+                question: "Quem é conhecida como a 'Primeira Dama da Botânica' no Brasil?",
+                options: ["Graziela Maciel Barroso", "Berta Lange", "Ana Maria Primavesi", "Nise da Silveira"],
                 correct: 0,
-                category: "Piraí"
+                category: "Brasileiras"
             },
             {
-                question: "Qual rodovia liga Piraí a grandes centros como Rio e São Paulo?",
-                options: ["Rodovia Presidente Dutra", "Avenida Brasil", "Rodovia Transoceânica", "Arco Rodoviário"],
+                question: "Qual biomédica brasileira liderou o sequenciamento do genoma do coronavírus em 48h?",
+                options: ["Jaqueline Goes de Jesus", "Ester Sabino", "Margareth Dalcolmo", "Natália Pasternak"],
                 correct: 0,
-                category: "Piraí"
+                category: "Brasileiras"
             },
             {
-                question: "Qual rio abastece parte da população de Piraí?",
-                options: ["Rio Piraí", "Rio Grande", "Rio Guandu", "Rio Preto"],
+                question: "Qual psiquiatra brasileira revolucionou o tratamento mental usando arte e afeto?",
+                options: ["Nise da Silveira", "Zilda Arns", "Maria da Penha", "Dra.uzio Varella"],
                 correct: 0,
-                category: "Piraí"
+                category: "Brasileiras"
             },
             {
-                question: "Em que data é comemorado o aniversário da cidade de Piraí?",
-                options: ["17 de outubro", "10 de dezembro", "7 de setembro", "15 de novembro"],
+                question: "Qual cientista brasileira foi indicada ao Nobel por seus estudos com fixação de nitrogênio?",
+                options: ["Johanna Döbereiner", "Nise da Silveira", "Bertha Lutz", "Mayana Zatz"],
                 correct: 0,
-                category: "Piraí"
+                category: "Brasileiras"
             },
             {
-                question: "Piraí é conhecida pela festa da qual comida típica?",
-                options: ["Peixe", "Pizza", "Macarrão", "Milho"],
+                question: "Quem foi a primeira engenheira negra do Brasil?",
+                options: ["Enedina Alves Marques", "Antonieta de Barros", "Lélia Gonzalez", "Dandara"],
                 correct: 0,
-                category: "Piraí"
+                category: "Brasileiras"
             },
             {
-                question: "Qual é a altitude aproximada da cidade de Piraí?",
-                options: ["390 m", "500 m", "200 m", "100 m"],
+                question: "Qual arqueóloga luta pela preservação do Parque Nacional da Serra da Capivara?",
+                options: ["Niède Guidon", "Ruth Cardoso", "Dercy Gonçalves", "Luzia"],
                 correct: 0,
-                category: "Piraí"
+                category: "Brasileiras"
             },
             {
-                question: "Qual desses municípios faz divisa com Piraí?",
-                options: ["Volta Redonda", "Angra dos Reis", "Petrópolis", "Itaguaí"],
+                question: "Qual neurocientista brasileira inventou um método para contar neurônios no cérebro?",
+                options: ["Suzana Herculano-Houzel", "Mayana Zatz", "Lygia da Veiga Pereira", "Stevens Rehen"],
                 correct: 0,
-                category: "Piraí"
+                category: "Brasileiras"
             },
-            {
-                question: "Qual é o clima predominante em Piraí?",
-                options: ["Tropical", "Semiárido", "Polar", "Desértico"],
+             {
+                question: "Qual física brasileira ganhou o prêmio L'Oréal-UNESCO por estudos sobre a água?",
+                options: ["Marcia Barbosa", "Thaisa Storchi Bergmann", "Sônia Guimarães", "Elisa Frota Pessoa"],
                 correct: 0,
-                category: "Piraí"
+                category: "Brasileiras"
             },
-            // MATEMÁTICA - NORMAL (competência 2)
-            {
-                question: "Quanto é 72 ÷ 9?",
-                options: ["8", "7", "6", "9"],
+             {
+                question: "Quem foi a primeira mulher negra doutora em Física no Brasil e professora do ITA?",
+                options: ["Sônia Guimarães", "Katemari Rosa", "Anita Canavarro", "Marcelle Soares-Santos"],
                 correct: 0,
-                category: "Matemática"
+                category: "Brasileiras"
             },
-            {
-                question: "Qual é a raiz quadrada de 121?",
-                options: ["11", "10", "12", "9"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Se um carro anda 90 km em 1h30min, qual é a velocidade média?",
-                options: ["60 km/h", "70 km/h", "80 km/h", "75 km/h"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Qual é o perímetro de um triângulo com lados 5, 6 e 7 cm?",
-                options: ["18", "20", "15", "16"],
+
+            // ========================================
+            // EXTRAS / ARTE / CURIOSIDADES (Mantendo o mix)
+            // ========================================
+             {
+                question: "O que Hypatia estudava na antiga Alexandria?",
+                options: ["Matemática e Filosofia", "Medicina e Biologia", "Química e Física", "História e Geografia"],
                 correct: 0,
                 category: "Matemática"
             },
             {
-                question: "Quanto é 150 – 85?",
-                options: ["65", "70", "60", "55"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Se uma caixa tem 36 chocolates e 9 pessoas dividem igualmente, quantos cada uma recebe?",
-                options: ["4", "6", "5", "3"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Quanto é (20 × 3) – 25?",
-                options: ["35", "45", "40", "30"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Um retângulo tem base 12 cm e altura 3 cm. Qual é a área?",
-                options: ["36 cm²", "24 cm²", "40 cm²", "30 cm²"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Qual é o triplo de 18?",
-                options: ["54", "56", "52", "48"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Qual é a centena seguinte depois de 900?",
-                options: ["1000", "1100", "950", "990"],
-                correct: 0,
-                category: "Matemática"
-            },
-            
-            // CIÊNCIA - NORMAL (competência 2)
-            {
-                question: "O que é a camada de ozônio?",
-                options: ["Uma camada que protege a Terra dos raios solares", "Uma nuvem de fumaça", "Uma parte do oceano", "Uma camada de gelo"],
+                question: "Qual foi a contribuição de Rosalind Franklin para a ciência?",
+                options: ["Foto 51 do DNA", "Teoria da Relatividade", "Descoberta do Rádio", "Invenção do Computador"],
                 correct: 0,
                 category: "Ciência"
             },
             {
-                question: "Qual é a função dos pulmões?",
-                options: ["Realizar as trocas gasosas", "Bombear sangue", "Produzir hormônios", "Produzir energia"],
-                correct: 0,
-                category: "Ciência"
-            },
-            {
-                question: "O que é energia solar?",
-                options: ["Energia obtida da luz do Sol", "Energia das ondas do mar", "Energia do vento", "Energia do carvão"],
-                correct: 0,
-                category: "Ciência"
-            },
-            {
-                question: "Qual é o planeta mais distante do Sol?",
-                options: ["Netuno", "Saturno", "Urano", "Júpiter"],
-                correct: 0,
-                category: "Ciência"
-            },
-            {
-                question: "O que é metamorfose?",
-                options: ["Transformação de um ser vivo em outra fase", "Aumento de peso", "Redução de tamanho", "Divisão celular"],
-                correct: 0,
-                category: "Ciência"
-            },
-            {
-                question: "Qual é o nome do gás liberado pelas plantas na fotossíntese?",
-                options: ["Oxigênio", "Dióxido de carbono", "Hidrogênio", "Nitrogênio"],
-                correct: 0,
-                category: "Ciência"
-            },
-            {
-                question: "O que é um ecossistema?",
-                options: ["Conjunto de seres vivos e ambiente", "Apenas as plantas", "Apenas os animais", "Apenas a água"],
-                correct: 0,
-                category: "Ciência"
-            },
-            {
-                question: "Qual é a principal fonte de energia dos seres humanos?",
-                options: ["Alimentos", "Água", "Sol", "Vento"],
-                correct: 0,
-                category: "Ciência"
-            },
-            {
-                question: "Qual planeta tem os anéis mais visíveis?",
-                options: ["Saturno", "Júpiter", "Netuno", "Urano"],
-                correct: 0,
-                category: "Ciência"
-            },
-            {
-                question: "Qual é a função do coração?",
-                options: ["Bombear sangue", "Produzir energia", "Filtrar impurezas", "Auxiliar respiração"],
-                correct: 0,
-                category: "Ciência"
-            },
-            
-            // TECNOLOGIA - NORMAL (competência 2)
-            {
-                question: "O que é uma planilha eletrônica?",
-                options: ["Programa para cálculos e tabelas", "Programa para edição de vídeos", "Programa antivírus", "Programa para fotos"],
-                correct: 0,
-                category: "Tecnologia"
-            },
-            {
-                question: "Qual é a função do navegador Chrome?",
-                options: ["Acessar páginas da internet", "Editar textos", "Criar músicas", "Proteger arquivos"],
-                correct: 0,
-                category: "Tecnologia"
-            },
-            {
-                question: "O que é antivírus?",
-                options: ["Programa que combate softwares maliciosos", "Aplicativo de fotos", "Impressora", "Sistema operacional"],
-                correct: 0,
-                category: "Tecnologia"
-            },
-            {
-                question: "O que significa \"download\"?",
-                options: ["Baixar arquivos da internet", "Enviar arquivos", "Apagar dados", "Conectar cabos"],
-                correct: 0,
-                category: "Tecnologia"
-            },
-            {
-                question: "O que é upload?",
-                options: ["Enviar arquivos para a internet", "Baixar arquivos", "Excluir dados", "Formatar computador"],
-                correct: 0,
-                category: "Tecnologia"
-            },
-            {
-                question: "O que é um navegador de internet?",
-                options: ["Programa para acessar páginas da web", "Programa para criar tabelas", "Programa de música", "Programa antivírus"],
-                correct: 0,
-                category: "Tecnologia"
-            },
-            {
-                question: "O que é rede social?",
-                options: ["Plataforma de interação online", "Jogo eletrônico", "Programa de antivírus", "Impressora"],
-                correct: 0,
-                category: "Tecnologia"
-            },
-            {
-                question: "O que significa PDF?",
-                options: ["Portable Document Format", "Programa de Fotos Digitais", "Plano de Dados Fixos", "Pasta de Documentos Fácil"],
-                correct: 0,
-                category: "Tecnologia"
-            },
-            {
-                question: "O que é uma senha forte?",
-                options: ["Conjunto difícil de adivinhar", "Palavra simples", "Nome próprio", "Número de telefone"],
-                correct: 0,
-                category: "Tecnologia"
-            },
-            {
-                question: "Qual é a principal função de um servidor?",
-                options: ["Fornecer serviços a outros computadores", "Imprimir documentos", "Reproduzir músicas", "Criar planilhas"],
-                correct: 0,
-                category: "Tecnologia"
-            },
-            
-            // PIRAI - NORMAL (competência 2)
-            {
-                question: "Qual é o distrito de Piraí famoso pela represa?",
-                options: ["Lajes", "Jaqueira", "Arrozal", "Varjão"],
-                correct: 0,
-                category: "Piraí"
-            },
-            {
-                question: "Qual município vizinho tem forte indústria siderúrgica?",
-                options: ["Volta Redonda", "Miguel Pereira", "Itatiaia", "Vassouras"],
-                correct: 0,
-                category: "Piraí"
-            },
-            
-            {
-                question: "Qual é a principal rodovia estadual que passa por Piraí?",
-                options: ["RJ-145", "RJ-116", "RJ-155", "RJ-115"],
-                correct: 0,
-                category: "Piraí"
-            },
-            {
-                question: "Qual setor econômico foi historicamente forte em Piraí?",
-                options: ["Agricultura", "Mineração", "Turismo", "Siderurgia"],
-                correct: 0,
-                category: "Piraí"
-            },
-            {
-                question: "Qual é o nome do distrito de Piraí famoso pela produção rural?",
-                options: ["Arrozal", "Centro", "Cacaria", "Santanésia"],
-                correct: 0,
-                category: "Piraí"
-            },
-          
-            {
-                question: "Qual é a população aproximada de Piraí?",
-                options: ["30 mil habitantes", "50 mil habitantes", "60 mil habitantes", "80 mil habitantes"],
-                correct: 0,
-                category: "Piraí"
-            },
-            {
-                question: "Qual é a principal praça do Centro de Piraí?",
-                options: ["Praça da Preguiça", "Praça São João", "Praça Tiradentes", "Praça 15"],
-                correct: 0,
-                category: "Piraí"
-            },
-            {
-                question: "Qual o nome da igreja famosa dedicada a uma santa em Piraí?",
-                options: ["Paróquia Senhora Sant'Ana.", "Igreja São Sebastião", "Igreja Nossa Senhora da Conceição", "Igreja São Benedito"],
-                correct: 0,
-                category: "Piraí"
-            },
-            // MATEMÁTICA - DIFÍCIL (competência 3)
-            {
-                question: "Quanto é (8 + 2) × 3?",
-                options: ["30", "24", "28", "32"],
+                question: "O filme 'Estrelas Além do Tempo' conta a história de quais profissionais?",
+                options: ["Computadoras da NASA", "Astronautas russas", "Professoras de Harvard", "Engenheiras do Google"],
                 correct: 0,
                 category: "Matemática"
             },
             {
-                question: "Um produto custa R$ 200 e está com 10% de desconto. Qual é o valor final?",
-                options: ["180", "190", "175", "185"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "Se um trem sai às 14h e chega às 16h30, quanto tempo durou a viagem?",
-                options: ["2h30min", "2h", "3h", "2h15min"],
-                correct: 0,
-                category: "Matemática"
-            },
-            {
-                question: "O que é programação?",
-                options: ["Dar instruções para o computador executar tarefas", "Montar peças de hardware", "Instalar cabos de rede", "Criar senhas fortes"],
+                question: "O que Grace Hopper encontrou 'preso' no computador Mark II?",
+                options: ["Uma mariposa (bug)", "Um rato", "Um pássaro", "Uma barata"],
                 correct: 0,
                 category: "Tecnologia"
             },
-            {
-                question: "O que significa IA?",
-                options: ["Inteligência Artificial", "Interface Analógica", "Internet Automática", "Inovação Avançada"],
-                correct: 0,
-                category: "Tecnologia"
-            },
-            {
-                question: "O que é um eclipse solar?",
-                options: ["Quando a Lua passa entre a Terra e o Sol", "Quando a Terra passa entre o Sol e a Lua", "Quando o Sol se apaga temporariamente", "Quando a Lua desaparece no céu"],
+             {
+                question: "Valentina Tereshkova foi a primeira mulher a:",
+                options: ["Ir ao espaço", "Ganhar um Nobel", "Programar um computador", "Descobrir um elemento"],
                 correct: 0,
                 category: "Ciência"
             }
@@ -515,7 +260,8 @@ var QuestionPoolObject = {
     // FUNÇÃO PRINCIPAL: OBTER PERGUNTA ALEATÓRIA
     // ========================================
     getRandomQuestion: function(difficulty) {
-        var questions = this.questions[difficulty] || this.questions['normal'];
+        // Ignora difficulty por enquanto, pega do pool único 'normal'
+        var questions = this.questions['normal'];
         var question = questions[Math.floor(Math.random() * questions.length)];
         
         // Embaralhar as opções para evitar que o jogador decore as posições
@@ -530,13 +276,13 @@ var QuestionPoolObject = {
         // Criar uma cópia da pergunta para não modificar a original
         var shuffledQuestion = {
             question: question.question,
-            options: question.options.slice(), // Copiar array de opções de forma compatível
-            correct: question.correct,
+            options: question.options.slice(), // Copiar array de opções
+            correct: question.correct, // Originalmente 0
             category: question.category
         };
         
-        // Obter a resposta correta antes de embaralhar
-        var correctAnswer = shuffledQuestion.options[shuffledQuestion.correct];
+        // A resposta correta é SEMPRE a primeira (índice 0) no nosso banco de dados novo
+        var correctAnswer = shuffledQuestion.options[0]; 
         
         // Embaralhar as opções usando algoritmo Fisher-Yates
         for (var i = shuffledQuestion.options.length - 1; i > 0; i--) {
@@ -546,11 +292,11 @@ var QuestionPoolObject = {
             shuffledQuestion.options[j] = temp;
         }
         
-        // Encontrar a nova posição da resposta correta
+        // Encontrar a nova posição da resposta correta para o jogo validar
         shuffledQuestion.correct = shuffledQuestion.options.indexOf(correctAnswer);
         
         return shuffledQuestion;
     }
 };
 
-console.log('Sistema completo de perguntas carregado!');
+console.log('Sistema de perguntas "Mulheres na Ciência" carregado!');
